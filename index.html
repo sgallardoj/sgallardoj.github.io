@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Salvador Gallardo Jurado</title>
+<meta name="description" content="Estudiante de Ingeniería y Sistemas de Datos en la UPM. Currículum, vídeo CV y contacto.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Noto+Serif:wght@500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f6f5fb;
+    --card: #ffffff;
+    --text: #1d1b26;
+    --muted: #5f5b70;
+    --line: #e3e0ef;
+    --accent: #7b5cf0;
+    --accent-soft: #ece7fe;
+    --hero: #17161c;
+    --hero-text: #f4f2fa;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #121117;
+      --card: #1b1a22;
+      --text: #ece9f5;
+      --muted: #a7a2bb;
+      --line: #2c2a37;
+      --accent: #9f87ff;
+      --accent-soft: #2a2442;
+      --hero: #0b0a0e;
+      --hero-text: #f4f2fa;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: "Lato", system-ui, sans-serif;
+    font-size: 17px;
+    line-height: 1.6;
+  }
+  a { color: var(--accent); }
+  h1, h2 { font-family: "Noto Serif", Georgia, serif; font-weight: 600; line-height: 1.2; }
+
+  nav {
+    position: sticky; top: 0; z-index: 10;
+    background: var(--hero);
+    border-bottom: 1px solid #2a2833;
+  }
+  nav .in {
+    max-width: 960px; margin: 0 auto; padding: 0 16px;
+    display: flex; gap: 22px; overflow-x: auto; white-space: nowrap;
+  }
+  nav a {
+    color: #c9c4dc; text-decoration: none; font-size: 15px;
+    padding: 14px 0; border-bottom: 2px solid transparent;
+  }
+  nav a:hover { color: #fff; border-bottom-color: var(--accent); }
+  nav .brand { color: #fff; font-weight: 700; margin-right: auto; }
+
+  header.hero {
+    background: var(--hero);
+    color: var(--hero-text);
+    padding: 64px 16px 72px;
+  }
+  .hero .in {
+    max-width: 960px; margin: 0 auto;
+    display: flex; align-items: center; gap: 40px;
+  }
+  .hero img {
+    width: 180px; height: 180px; border-radius: 50%;
+    object-fit: cover; flex-shrink: 0;
+    border: 4px solid var(--accent);
+  }
+  .hero .tag { color: #a7a2bb; font-size: 15px; margin: 0 0 6px; letter-spacing: .02em; }
+  .hero h1 { font-size: 46px; margin: 0 0 10px; }
+  .hero .sub { color: #b8a9ff; font-style: italic; margin: 0 0 22px; }
+  .btns { display: flex; flex-wrap: wrap; gap: 12px; }
+  .btn {
+    display: inline-block; text-decoration: none; font-weight: 700; font-size: 15px;
+    padding: 10px 18px; border-radius: 8px;
+    background: var(--accent); color: #fff;
+  }
+  .btn.ghost { background: transparent; color: #fff; border: 1px solid #5a556d; }
+  .btn:hover { filter: brightness(1.1); }
+
+  main { max-width: 960px; margin: 0 auto; padding: 0 16px; }
+  section { padding: 56px 0 8px; scroll-margin-top: 50px; }
+  section h2 { font-size: 30px; margin: 0 0 20px; }
+  section h2::before {
+    content: ""; display: block; width: 40px; height: 4px;
+    background: var(--accent); border-radius: 2px; margin-bottom: 14px;
+  }
+  .card {
+    background: var(--card); border: 1px solid var(--line);
+    border-radius: 12px; padding: 24px;
+  }
+  .about { display: grid; grid-template-columns: 1.4fr 1fr; gap: 20px; }
+  .about p { margin: 0 0 12px; }
+  .facts { list-style: none; margin: 0; padding: 0; }
+  .facts li { padding: 8px 0; border-bottom: 1px dashed var(--line); display: flex; justify-content: space-between; gap: 12px; }
+  .facts li:last-child { border-bottom: 0; }
+  .facts span { color: var(--muted); }
+
+  video { width: 100%; border-radius: 12px; background: #000; display: block; }
+
+  .cv-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .cv-grid h3 { margin: 0 0 14px; font-size: 18px; }
+  .item { margin-bottom: 16px; }
+  .item b { display: block; }
+  .item small { color: var(--muted); }
+  .skill { margin-bottom: 12px; }
+  .skill .row { display: flex; justify-content: space-between; font-size: 15px; }
+  .skill .row span { color: var(--muted); }
+  .bar { height: 8px; background: var(--accent-soft); border-radius: 4px; overflow: hidden; margin-top: 4px; }
+  .bar i { display: block; height: 100%; background: var(--accent); border-radius: 4px; }
+  .cv-actions { margin-top: 20px; display: flex; gap: 12px; flex-wrap: wrap; }
+  .cv-actions .btn.ghost { color: var(--text); border-color: var(--line); }
+
+  .links { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .link-card { display: flex; align-items: center; gap: 16px; text-decoration: none; color: var(--text); }
+  .link-card:hover { border-color: var(--accent); }
+  .icon {
+    width: 48px; height: 48px; border-radius: 10px; flex-shrink: 0;
+    background: var(--accent-soft); color: var(--accent);
+    display: grid; place-items: center;
+  }
+  .link-card b { display: block; }
+  .link-card small { color: var(--muted); word-break: break-all; }
+
+  footer { text-align: center; color: var(--muted); font-size: 14px; padding: 56px 16px 40px; }
+
+  @media (max-width: 720px) {
+    header.hero { padding: 40px 16px 48px; }
+    .hero .in { flex-direction: column; text-align: center; gap: 24px; }
+    .hero img { width: 140px; height: 140px; }
+    .hero h1 { font-size: 34px; }
+    .btns { justify-content: center; }
+    .about, .cv-grid, .links { grid-template-columns: 1fr; }
+    nav .brand { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="in">
+    <a class="brand" href="#inicio">Salvador Gallardo</a>
+    <a href="#acerca">Acerca de</a>
+    <a href="#video">Vídeo CV</a>
+    <a href="#cv">Currículum</a>
+    <a href="#redes">Redes</a>
+    <a href="#contacto">Contacto</a>
+  </div>
+</nav>
+
+<header class="hero" id="inicio">
+  <div class="in">
+    <img src="foto.jpg" alt="Foto de Salvador Gallardo Jurado">
+    <div>
+      <p class="tag">Ingeniería y Sistemas de Datos · UPM</p>
+      <h1>Salvador Gallardo Jurado</h1>
+      <p class="sub">Estudiante de datos en Madrid</p>
+      <div class="btns">
+        <a class="btn" href="cv-salvador-gallardo.pdf" target="_blank">Ver mi CV</a>
+        <a class="btn ghost" href="#video">Ver vídeo CV</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+
+  <section id="acerca">
+    <h2>Acerca de mí</h2>
+    <div class="about">
+      <div class="card">
+        <p>Estoy en tercero del Grado en Ingeniería y Sistemas de Datos en la Universidad Politécnica de Madrid. En la carrera he aprendido sobre todo programación (Python, HTML y CSS, Jupyter) y bases de datos (SQL y MongoDB). También tengo una buena base de matemáticas.</p>
+        <p>Uso Linux en mi día a día, así que me manejo bastante bien con él. Aprendo rápido y me organizo bien con los plazos.</p>
+        <p>Ahora busco unas primeras prácticas en el área de datos o desarrollo para aplicar lo que he aprendido en la carrera.</p>
+      </div>
+      <div class="card">
+        <ul class="facts">
+          <li><span>Estudios</span> Ing. y Sistemas de Datos</li>
+          <li><span>Universidad</span> UPM</li>
+          <li><span>Curso</span> 3º</li>
+          <li><span>Ciudad</span> Madrid</li>
+          <li><span>Inglés</span> C1</li>
+          <li><span>Busco</span> Prácticas</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="video">
+    <h2>Vídeo CV</h2>
+    <video controls preload="metadata" poster="foto.jpg">
+      <source src="videocv.mp4" type="video/mp4">
+      Tu navegador no puede reproducir el vídeo. <a href="videocv.mp4">Descárgalo aquí</a>.
+    </video>
+  </section>
+
+  <section id="cv">
+    <h2>Currículum</h2>
+    <div class="cv-grid">
+      <div class="card">
+        <h3>Formación</h3>
+        <div class="item">
+          <b>Grado en Ingeniería y Sistemas de Datos</b>
+          <small>Universidad Politécnica de Madrid · 2024 - Presente</small>
+        </div>
+        <h3>Experiencia</h3>
+        <div class="item">
+          <b>Atención al público</b>
+          <small>Trabajo de verano · Ciudad Real · 2022 - Presente</small>
+        </div>
+        <h3>Certificados</h3>
+        <div class="item">
+          <b>Certificado de inglés C1</b>
+          <small>2024</small>
+        </div>
+        <div class="item">
+          <b>Programación orientada a objetos en C#</b>
+          <small>2025 · 30h</small>
+        </div>
+      </div>
+      <div class="card">
+        <h3>Informática</h3>
+        <div class="skill"><div class="row">Python <span>Avanzado</span></div><div class="bar"><i style="width:90%"></i></div></div>
+        <div class="skill"><div class="row">Linux <span>Avanzado</span></div><div class="bar"><i style="width:90%"></i></div></div>
+        <div class="skill"><div class="row">SQL <span>Medio</span></div><div class="bar"><i style="width:60%"></i></div></div>
+        <div class="skill"><div class="row">MongoDB (NoSQL) <span>Medio</span></div><div class="bar"><i style="width:60%"></i></div></div>
+        <div class="skill"><div class="row">Jupyter <span>Medio</span></div><div class="bar"><i style="width:60%"></i></div></div>
+        <div class="skill"><div class="row">HTML y CSS <span>Medio</span></div><div class="bar"><i style="width:60%"></i></div></div>
+        <div class="skill"><div class="row">C# <span>Básico</span></div><div class="bar"><i style="width:30%"></i></div></div>
+      </div>
+    </div>
+    <div class="cv-actions">
+      <a class="btn" href="cv-salvador-gallardo.pdf" target="_blank">Abrir CV en PDF</a>
+      <a class="btn ghost" href="cv-salvador-gallardo.pdf" download>Descargar CV</a>
+    </div>
+  </section>
+
+  <section id="redes">
+    <h2>Redes</h2>
+    <div class="links">
+      <a class="card link-card" href="https://www.linkedin.com/in/salvador-gallardo-jurado" target="_blank" rel="noopener">
+        <div class="icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.05c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.78 2.65 4.78 6.1V21h-4v-5.1c0-1.22-.02-2.78-1.7-2.78-1.7 0-1.96 1.33-1.96 2.7V21h-4z"/></svg>
+        </div>
+        <div><b>LinkedIn</b><small>linkedin.com/in/salvador-gallardo-jurado</small></div>
+      </a>
+    </div>
+  </section>
+
+  <section id="contacto">
+    <h2>Contacto</h2>
+    <div class="links">
+      <a class="card link-card" href="mailto:salvador.gallardo@gmail.com">
+        <div class="icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+        </div>
+        <div><b>Correo</b><small>salvador.gallardo@gmail.com</small></div>
+      </a>
+      <div class="card link-card">
+        <div class="icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
+        </div>
+        <div><b>Ubicación</b><small>Madrid, España</small></div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>Salvador Gallardo Jurado · 2026</footer>
+
+</body>
+</html>
